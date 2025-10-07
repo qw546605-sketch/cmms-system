@@ -1,0 +1,530 @@
+body {
+  margin: 0;
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  direction: rtl;
+  background-color: #f8f9fa;
+}
+* { box-sizing: border-box; }
+.sidebar{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;transition:.3s}
+.sidebar-header{padding:1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.sidebar-nav .nav-link{color:rgba(255,255,255,.8);padding:.75rem 1.5rem;margin-bottom:.25rem;border-radius:.5rem;transition:.3s}
+.sidebar-nav .nav-link:hover,.sidebar-nav .nav-link.active{color:#fff;background:rgba(255,255,255,.1);transform:translateX(-5px)}
+.main-content{background:#f8f9fa;min-height:100vh}
+.top-navbar{background:#fff;border-bottom:1px solid #dee2e6;box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.card{border:none;border-radius:1rem;box-shadow:0 .125rem .25rem rgba(0,0,0,.075);transition:.3s}
+.card:hover{box-shadow:0 .5rem 1rem rgba(0,0,0,.15);transform:translateY(-2px)}
+.metric-card{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
+.metric-card.success{background:linear-gradient(135deg,#56ab2f 0%,#a8e6cf 100%)}
+.metric-card.warning{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%)}
+.metric-card.info{background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)}
+.status-badge{padding:.375rem .75rem;border-radius:2rem;font-size:.75rem;font-weight:500}
+.priority-high{color:#dc3545}.priority-medium{color:#fd7e14}.priority-low{color:#198754}
+@media (max-width:768px){.sidebar{position:fixed;top:0;right:-250px;width:250px;height:100vh;z-index:1000;transition:right .3s}.sidebar.show{right:0}}
+
+/* سایدبار جمع شده */
+.sidebar.collapsed {
+  width: 60px !important;
+  min-width: 60px;
+}
+
+.sidebar.collapsed .sidebar-header {
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.sidebar.collapsed .sidebar-header > div {
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar.collapsed .sidebar-header > div > div {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link {
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link i {
+  margin: 0 !important;
+}
+
+.sidebar.collapsed .mt-auto {
+  text-align: center;
+}
+
+.sidebar.collapsed .mt-auto > div {
+  display: none;
+}
+
+.sidebar.collapsed .mt-auto::after {
+  content: "👤";
+  font-size: 1.2rem;
+}
+
+/* انیمیشن جمع شدن */
+.sidebar {
+  transition: width 0.3s ease, min-width 0.3s ease;
+}
+
+.sidebar-nav .nav-link {
+  transition: all 0.3s ease;
+}
+
+/* دکمه جمع کردن */
+.sidebar-header button {
+  transition: all 0.3s ease;
+}
+
+.sidebar-header button:hover {
+  transform: scale(1.1);
+}
+
+/* نمایش tooltip در حالت جمع شده */
+.sidebar.collapsed .nav-link[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+  z-index: 1000;
+  margin-right: 0.5rem;
+}
+
+/* سایدبار جمع شده */
+.sidebar.collapsed {
+  width: 60px !important;
+  min-width: 60px;
+}
+
+.sidebar.collapsed .sidebar-header {
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.sidebar.collapsed .sidebar-header > div {
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar.collapsed .sidebar-header > div > div {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link {
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link i {
+  margin: 0 !important;
+}
+
+.sidebar.collapsed .mt-auto {
+  text-align: center;
+}
+
+.sidebar.collapsed .mt-auto > div {
+  display: none;
+}
+
+.sidebar.collapsed .mt-auto::after {
+  content: "👤";
+  font-size: 1.2rem;
+}
+
+/* انیمیشن جمع شدن */
+.sidebar {
+  transition: width 0.3s ease, min-width 0.3s ease;
+}
+
+.sidebar-nav .nav-link {
+  transition: all 0.3s ease;
+}
+
+/* دکمه جمع کردن */
+.sidebar-header button {
+  transition: all 0.3s ease;
+}
+
+.sidebar-header button:hover {
+  transform: scale(1.1);
+}
+
+/* Tooltip برای حالت جمع شده - با z-index بالا */
+.sidebar.collapsed .nav-link {
+  position: relative;
+}
+
+.sidebar.collapsed .nav-link:hover::after {
+  content: attr(title);
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+  z-index: 9999;
+  margin-right: 0.75rem;
+  font-size: 0.875rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+/* اطمینان از اینکه tooltip بالای همه چیز باشد */
+.sidebar.collapsed .nav-link:hover::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-left-color: rgba(0, 0, 0, 0.9);
+  z-index: 10000;
+  margin-right: 0.5rem;
+  pointer-events: none;
+}
+
+/* تنظیم z-index برای سایدبار */
+.sidebar {
+  z-index: 1000;
+}
+
+.sidebar.collapsed {
+  z-index: 1000;
+}
+
+/* اطمینان از اینکه محتوای اصلی زیر tooltip نباشد */
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* سایدبار جمع شده */
+.sidebar.collapsed {
+  width: 60px !important;
+  min-width: 60px;
+}
+
+.sidebar.collapsed .sidebar-header {
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.sidebar.collapsed .sidebar-header > div {
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar.collapsed .sidebar-header > div > div {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link {
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link i {
+  margin: 0 !important;
+}
+
+.sidebar.collapsed .mt-auto {
+  text-align: center;
+}
+
+.sidebar.collapsed .mt-auto > div {
+  display: none;
+}
+
+.sidebar.collapsed .mt-auto::after {
+  content: "👤";
+  font-size: 1.2rem;
+}
+
+/* انیمیشن جمع شدن */
+.sidebar {
+  transition: width 0.3s ease, min-width 0.3s ease;
+}
+
+.sidebar-nav .nav-link {
+  transition: all 0.3s ease;
+}
+
+/* دکمه جمع کردن */
+.sidebar-header button {
+  transition: all 0.3s ease;
+}
+
+.sidebar-header button:hover {
+  transform: scale(1.1);
+}
+
+/* Tooltip برای حالت جمع شده - با z-index بسیار بالا */
+.sidebar.collapsed .nav-link {
+  position: relative;
+}
+
+.sidebar.collapsed .nav-link:hover::after {
+  content: attr(title);
+  position: fixed;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.95);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+  z-index: 99999;
+  font-size: 0.875rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* اطمینان از اینکه tooltip بالای همه چیز باشد */
+.sidebar.collapsed .nav-link:hover::before {
+  content: '';
+  position: fixed;
+  right: 65px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-left-color: rgba(0, 0, 0, 0.95);
+  z-index: 99999;
+  pointer-events: none;
+}
+
+/* تنظیم z-index برای سایدبار */
+.sidebar {
+  z-index: 1000;
+}
+
+.sidebar.collapsed {
+  z-index: 1000;
+}
+
+/* اطمینان از اینکه محتوای اصلی زیر tooltip نباشد */
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* تنظیم z-index برای کارت‌ها */
+.card {
+  position: relative;
+  z-index: 1;
+}
+
+/* تنظیم z-index برای مودال‌ها */
+.modal {
+  z-index: 1050;
+}
+
+.modal-backdrop {
+  z-index: 1040;
+}
+
+/* سایدبار جمع شده */
+.sidebar.collapsed {
+  width: 60px !important;
+  min-width: 60px;
+}
+
+.sidebar.collapsed .sidebar-header {
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.sidebar.collapsed .sidebar-header > div {
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar.collapsed .sidebar-header > div > div {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link {
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link i {
+  margin: 0 !important;
+}
+
+.sidebar.collapsed .mt-auto {
+  text-align: center;
+}
+
+.sidebar.collapsed .mt-auto > div {
+  display: none;
+}
+
+.sidebar.collapsed .mt-auto::after {
+  content: "👤";
+  font-size: 1.2rem;
+}
+
+/* انیمیشن جمع شدن */
+.sidebar {
+  transition: width 0.3s ease, min-width 0.3s ease;
+}
+
+.sidebar-nav .nav-link {
+  transition: all 0.3s ease;
+}
+
+/* دکمه جمع کردن */
+.sidebar-header button {
+  transition: all 0.3s ease;
+}
+
+.sidebar-header button:hover {
+  transform: scale(1.1);
+}
+
+/* Tooltip برای حالت جمع شده - با z-index بسیار بالا */
+.sidebar.collapsed .nav-link {
+  position: relative;
+}
+
+.sidebar.collapsed .nav-link:hover::after {
+  content: attr(title);
+  position: fixed;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.95);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+  z-index: 99999;
+  font-size: 0.875rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* اطمینان از اینکه tooltip بالای همه چیز باشد */
+.sidebar.collapsed .nav-link:hover::before {
+  content: '';
+  position: fixed;
+  right: 65px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-left-color: rgba(0, 0, 0, 0.95);
+  z-index: 99999;
+  pointer-events: none;
+}
+
+/* تنظیم z-index برای سایدبار */
+.sidebar {
+  z-index: 1000;
+}
+
+.sidebar.collapsed {
+  z-index: 1000;
+}
+
+/* اطمینان از اینکه محتوای اصلی زیر tooltip نباشد */
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* تنظیم z-index برای کارت‌ها */
+.card {
+  position: relative;
+  z-index: 1;
+}
+
+/* تنظیم z-index برای مودال‌ها */
+.modal {
+  z-index: 1050;
+}
+
+.modal-backdrop {
+  z-index: 1040;
+}
+
+/* اطمینان از اینکه tooltip بالای همه چیز باشد */
+.sidebar.collapsed .nav-link:hover::after {
+  z-index: 99999 !important;
+}
+
+.sidebar.collapsed .nav-link:hover::before {
+  z-index: 99999 !important;
+}
+
+/* تنظیم z-index برای تمام عناصر */
+* {
+  position: relative;
+}
+
+.sidebar.collapsed .nav-link:hover::after,
+.sidebar.collapsed .nav-link:hover::before {
+  position: fixed !important;
+  z-index: 99999 !important;
+}
+
+/* اطمینان از اینکه tooltip بالای همه چیز باشد */
+.sidebar.collapsed .nav-link:hover::after {
+  content: attr(title);
+  position: fixed !important;
+  right: 70px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: rgba(0, 0, 0, 0.95) !important;
+  color: white !important;
+  padding: 0.5rem 0.75rem !important;
+  border-radius: 0.5rem !important;
+  white-space: nowrap !important;
+  z-index: 99999 !important;
+  font-size: 0.875rem !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  pointer-events: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.sidebar.collapsed .nav-link:hover::before {
+  content: '' !important;
+  position: fixed !important;
+  right: 65px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  border: 5px solid transparent !important;
+  border-left-color: rgba(0, 0, 0, 0.95) !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+}
+
+/* تنظیم z-index برای تمام عناصر */
+.card, .container, .row, .col {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar.collapsed .nav-link:hover::after,
+.sidebar.collapsed .nav-link:hover::before {
+  position: fixed !important;
+  z-index: 99999 !important;
+}
