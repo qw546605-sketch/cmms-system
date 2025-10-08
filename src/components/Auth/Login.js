@@ -29,11 +29,10 @@ export default function Login() {
     // شبیه‌سازی لاگین (در واقعیت به API وصل می‌شود)
     setTimeout(() => {
       if (formData.username === 'admin' && formData.password === '123456') {
-        // ذخیره اطلاعات کاربر
-        localStorage.setItem('user', JSON.stringify({
+        // ذخیره اطلاعات کاربر در sessionStorage تا با بستن تب/مرورگر خارج شود
+        sessionStorage.setItem('user', JSON.stringify({
           username: formData.username,
-          loginTime: new Date().toISOString(),
-          rememberMe: formData.rememberMe
+          loginTime: new Date().toISOString()
         }));
         
         // هدایت به داشبورد
