@@ -203,20 +203,6 @@ export default function Login() {
                   </Button>
                 </div>
 
-                {/* اطلاعات دمو */}
-                <div className="p-3 rounded-3" style={{
-                  background: 'linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%)',
-                  border: '1px solid rgba(102, 126, 234, 0.2)'
-                }}>
-                  <small className="text-muted d-block mb-2">
-                    <i className="bi bi-info-circle me-1"></i>
-                    اطلاعات ورود دمو:
-                  </small>
-                  <small className="text-dark">
-                    <strong>نام کاربری:</strong> admin<br />
-                    <strong>رمز عبور:</strong> 123456
-                  </small>
-                </div>
               </Card.Body>
             </Card>
           </Col>
