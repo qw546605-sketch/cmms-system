@@ -1,16 +1,30 @@
+/* مرکز کردن دقیق آیکن داخل دکمه بستن موبایل */
+.sidebar-close-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:30px;
+  height:30px;
+  padding:0;
+}
+.sidebar-close-btn i{ line-height:1; font-size:16px; }
 body {
   margin: 0;
   font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   direction: rtl;
   background-color: #f8f9fa;
+  overflow-x: hidden; /* حذف اسکرول افقی سراسری */
 }
 * { box-sizing: border-box; }
-.sidebar{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;transition:.3s}
+.sidebar{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;height:100vh;transition:.3s;overflow-y:auto;overflow-x:hidden;position:relative}
 .sidebar-header{padding:1.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
 .sidebar-nav .nav-link{color:rgba(255,255,255,.8);padding:.75rem 1.5rem;margin-bottom:.25rem;border-radius:.5rem;transition:.3s}
 .sidebar-nav .nav-link:hover,.sidebar-nav .nav-link.active{color:#fff;background:rgba(255,255,255,.1);transform:translateX(-5px)}
+/* در حالت جمع‌شده، جلوگیری از بیرون‌زدن افکت هاور */
+.sidebar.collapsed .sidebar-nav .nav-link:hover{transform:none}
 .main-content{background:#f8f9fa;min-height:100vh}
+.main-content{overflow-x:hidden}
 .top-navbar{background:#fff;border-bottom:1px solid #dee2e6;box-shadow:0 2px 4px rgba(0,0,0,.04)}
 .card{border:none;border-radius:1rem;box-shadow:0 .125rem .25rem rgba(0,0,0,.075);transition:.3s}
 .card:hover{box-shadow:0 .5rem 1rem rgba(0,0,0,.15);transform:translateY(-2px)}
@@ -20,7 +34,30 @@ body {
 .metric-card.info{background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)}
 .status-badge{padding:.375rem .75rem;border-radius:2rem;font-size:.75rem;font-weight:500}
 .priority-high{color:#dc3545}.priority-medium{color:#fd7e14}.priority-low{color:#198754}
-@media (max-width:768px){.sidebar{position:fixed;top:0;right:-250px;width:250px;height:100vh;z-index:1000;transition:right .3s}.sidebar.show{right:0}}
+/* موبایل و تبلت: سایدبار کشویی تا کمتر از 992px */
+@media (max-width: 991.98px){
+  .sidebar{
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100vh;
+    z-index: 1000;
+    transition: right .3s;
+  }
+  .sidebar.show{ right: 0; }
+}
+
+/* دسکتاپ: سایدبار چسبان در ارتفاع کامل صفحه با اسکرول داخلی */
+@media (min-width: 992px){
+  .sidebar{
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
 
 /* سایدبار جمع شده */
 .sidebar.collapsed {
@@ -82,6 +119,42 @@ body {
 .sidebar-header button:hover {
   transform: scale(1.1);
 }
+
+/* انیمیشن چرخش برای دکمه باز/بسته کردن دسکتاپ */
+.sidebar-toggle-btn i{
+  transition: transform .25s ease;
+}
+.rotate-180{transform: rotate(180deg);}
+
+/* دکمه شناور روی لبه داخلی سایدبار (فقط دسکتاپ) */
+.sidebar-edge-toggle{
+  position:absolute;
+  top:18px; /* موقعیت ثابت در بالا */
+  left:-12px; /* نیمه بیرون در لبه داخلی (سمت چپ محتوای RTL) */
+  width:32px;
+  height:32px;
+  border-radius:10px; /* مستطیل با گوشه‌های نرم */
+  background:#ffffff;
+  color:#495057;
+  border:0;
+  box-shadow:0 6px 18px rgba(0,0,0,.15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index: 20001; /* بالاتر از سایدبار */
+  transition: transform .25s ease, background .2s ease;
+}
+
+.sidebar-edge-toggle:hover{background:#f8f9fa}
+
+/* اطمینان از نمایش صحیح در حالت بسته */
+.sidebar.collapsed .sidebar-edge-toggle{
+  left:-12px; /* در حالت بسته هم نیمه بیرون لبه باشد */
+  top:18px;
+}
+
+/* مرکز شدن دقیق آیکن داخل دکمه */
+.sidebar-edge-toggle i{ line-height: 1; font-size: 18px; }
 
 /* نمایش tooltip در حالت جمع شده */
 .sidebar.collapsed .nav-link[title]:hover::after {
@@ -197,13 +270,13 @@ body {
   pointer-events: none;
 }
 
-/* تنظیم z-index برای سایدبار */
+/* تنظیم z-index برای سایدبار - بالاتر از کارت‌ها و محتوا */
 .sidebar {
-  z-index: 1000;
+  z-index: 20000;
 }
 
 .sidebar.collapsed {
-  z-index: 1000;
+  z-index: 20000;
 }
 
 /* اطمینان از اینکه محتوای اصلی زیر tooltip نباشد */
@@ -475,11 +548,149 @@ body {
   z-index: 99999 !important;
 }
 
-/* تنظیم z-index برای تمام عناصر */
-* {
+/* رفع مشکل افتادن tooltip زیر عناصر در حالت [title] */
+.sidebar.collapsed .nav-link[title]:hover::after {
+  position: fixed !important;
+  right: 70px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: rgba(0, 0, 0, 0.95) !important;
+  color: #fff !important;
+  padding: 0.5rem 0.75rem !important;
+  border-radius: 0.5rem !important;
+  white-space: nowrap !important;
+  z-index: 99999 !important;
+  font-size: 0.875rem !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3) !important;
+  pointer-events: none !important;
+  border: 1px solid rgba(255,255,255,.1) !important;
+}
+
+.sidebar.collapsed .nav-link[title]:hover::before {
+  content: '' !important;
+  position: fixed !important;
+  right: 65px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  border: 5px solid transparent !important;
+  border-left-color: rgba(0,0,0,.95) !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+}
+
+/* تطبیق موقعیت تولتیپ با آیکون هر آیتم (override نهایی) */
+.sidebar.collapsed .nav-link {
   position: relative;
 }
 
+.sidebar.collapsed .nav-link:hover::after,
+.sidebar.collapsed .nav-link[title]:hover::after {
+  content: attr(data-label) !important;
+  position: absolute !important;
+  right: calc(100% + 12px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: rgba(0, 0, 0, 0.9) !important;
+  color: #fff !important;
+  padding: 0.5rem 0.75rem !important;
+  border-radius: 0.5rem !important;
+  white-space: nowrap !important;
+  z-index: 99999 !important;
+  font-size: 0.875rem !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3) !important;
+  pointer-events: none !important;
+}
+
+/* استفاده از تولتیپ پیش‌فرض مرورگر (سیاه) و غیرفعال‌سازی شبه‌عناصر سفارشی */
+.sidebar.collapsed .nav-link:hover::after,
+.sidebar.collapsed .nav-link[title]:hover::after,
+.sidebar.collapsed .nav-link:hover::before,
+.sidebar.collapsed .nav-link[title]:hover::before {
+  content: none !important;
+}
+
+/* بازگردانی تولتیپ سفارشی با اولویت بالاتر */
+.sidebar.collapsed .sidebar-nav .nav-link:hover::after,
+.sidebar.collapsed .sidebar-nav .nav-link[title]:hover::after {
+  content: attr(data-label) !important;
+  position: absolute !important;
+  right: calc(100% + 12px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: rgba(0, 0, 0, 0.95) !important;
+  color: #fff !important;
+  padding: 0.5rem 0.75rem !important;
+  border-radius: 0.5rem !important;
+  white-space: nowrap !important;
+  z-index: 99999 !important;
+  font-size: 0.875rem !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3) !important;
+  pointer-events: none !important;
+  border: 1px solid rgba(255,255,255,.1) !important;
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link:hover::before,
+.sidebar.collapsed .sidebar-nav .nav-link[title]:hover::before {
+  content: '' !important;
+  position: absolute !important;
+  right: 100% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  border: 5px solid transparent !important;
+  border-left-color: rgba(0,0,0,.95) !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* تضمین نمایش درست روی لینک‌ها */
+.sidebar.collapsed .sidebar-nav .nav-link {
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 2;
+}
+
+/* استایل تولتیپ سفارشی مبتنی بر DOM (نه شبه‌عنصر) */
+.sidebar .sidebar-tooltip {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link .sidebar-tooltip {
+  display: inline-block !important;
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,.95);
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+  z-index: 99999;
+  font-size: 0.875rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  border: 1px solid rgba(255,255,255,.1);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-link:hover .sidebar-tooltip {
+  opacity: 1 !important;
+}
+
+.sidebar.collapsed .nav-link:hover::before,
+.sidebar.collapsed .nav-link[title]:hover::before {
+  position: absolute !important;
+  right: 100% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* حذف قانون سراسری position: relative که باعث تداخل در موبایل می‌شد */
 .sidebar.collapsed .nav-link:hover::after,
 .sidebar.collapsed .nav-link:hover::before {
   position: fixed !important;
@@ -517,7 +728,7 @@ body {
   pointer-events: none !important;
 }
 
-/* تنظیم z-index برای تمام عناصر */
+/* اطمینان از لایه‌بندی مناسب برای برخی اجزای کلیدی */
 .card, .container, .row, .col {
   position: relative;
   z-index: 1;

@@ -2,7 +2,7 @@ import React from 'react';
 import { Nav } from 'react-bootstrap';
 import { Link, useLocation } from 'react-router-dom';
 
-const Sidebar = ({ mobile = false, onClose, collapsed = false, onToggleCollapse }) => {
+const Sidebar = ({ mobile = false, open = false, onClose, collapsed = false, onToggleCollapse }) => {
   const location = useLocation();
 
   const menuItems = [
@@ -20,7 +20,19 @@ const Sidebar = ({ mobile = false, onClose, collapsed = false, onToggleCollapse 
   };
 
   return (
-    <div className={`sidebar ${collapsed ? 'collapsed' : ''}`}>
+    <div className={`sidebar ${collapsed ? 'collapsed' : ''} ${mobile && open ? 'show' : ''}`}>
+      {/* دکمه شناور روی لبه سایدبار - فقط دسکتاپ */}
+      {!mobile && (
+        <button
+          type="button"
+          className="sidebar-edge-toggle d-none d-lg-flex"
+          onClick={onToggleCollapse}
+          aria-label="Toggle sidebar"
+          title="جمع/باز کردن سایدبار"
+        >
+          <i className={`bi bi-chevron-right ${collapsed ? 'rotate-180' : ''}`}></i>
+        </button>
+      )}
       <div className="sidebar-header position-relative">
         <div className="d-flex align-items-center">
           <i className="bi bi-tools text-white fs-3 me-3"></i>
@@ -32,34 +44,17 @@ const Sidebar = ({ mobile = false, onClose, collapsed = false, onToggleCollapse 
           )}
         </div>
         
-        {/* دکمه جمع کردن - فقط در دسکتاپ */}
-        {!mobile && (
-          <button
-            className="btn btn-sm btn-outline-light"
-            onClick={onToggleCollapse}
-            style={{ 
-              position: 'absolute',
-              top: '8px',
-              right: '8px',
-              width: '28px',
-              height: '28px',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              zIndex: 1001
-            }}
-          >
-            <i className={`bi ${collapsed ? 'bi-chevron-left' : 'bi-chevron-right'}`}></i>
-          </button>
-        )}
+        {/* دکمه جمع کردن دسکتاپ حذف شد؛ تنها از دکمه نوار بالا استفاده می‌شود */}
         
         {mobile && (
           <button 
-            className="btn btn-sm btn-outline-light position-absolute top-0 start-0 mt-2 ms-2"
+            className="btn btn-sm btn-outline-light position-absolute top-0 end-0 mt-2 me-2 sidebar-close-btn"
             onClick={onClose}
+            style={{ zIndex: 1002 }}
+            aria-label="بستن سایدبار"
+            title="بستن سایدبار"
           >
-            <i className="bi bi-x-lg"></i>
+            <i className="bi bi-chevron-right"></i>
           </button>
         )}
       </div>
@@ -73,10 +68,13 @@ const Sidebar = ({ mobile = false, onClose, collapsed = false, onToggleCollapse 
               className={location.pathname === item.path ? 'active' : ''}
               onClick={handleItemClick}
               title={collapsed ? item.label : ''}
+              data-label={item.label}
               style={{ position: 'relative' }}
             >
               <i className={`${item.icon} ${collapsed ? '' : 'me-3'}`}></i>
               {!collapsed && item.label}
+              {/* Tooltip سفارشی در حالت جمع‌شده */}
+              <span className="sidebar-tooltip">{item.label}</span>
             </Nav.Link>
           </Nav.Item>
         ))}

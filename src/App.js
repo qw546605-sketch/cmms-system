@@ -39,13 +39,19 @@ function App() {
           
           <Route path="/dashboard" element={
             <ProtectedRoute>
-              <Row className="g-0">
-                <Col lg={sidebarCollapsed ? 1 : 3} className="d-none d-lg-block">
-                  <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
-                </Col>
-                <Col lg={sidebarCollapsed ? 11 : 9} xs={12}>
+              <Row className="g-0 flex-nowrap">
+                {sidebarCollapsed ? (
+                  <Col className="d-none d-lg-block p-0" style={{ width: 60, flex: '0 0 60px' }}>
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                ) : (
+                  <Col lg={3} className="d-none d-lg-block p-0">
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                )}
+                <Col className="p-0 flex-grow-1">
                   <div className="main-content">
-                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} />
+                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} collapsed={sidebarCollapsed} />
                     <Container fluid className="p-4">
                       <Dashboard />
                     </Container>
@@ -57,13 +63,19 @@ function App() {
           
           <Route path="/equipment" element={
             <ProtectedRoute>
-              <Row className="g-0">
-                <Col lg={sidebarCollapsed ? 1 : 3} className="d-none d-lg-block">
-                  <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
-                </Col>
-                <Col lg={sidebarCollapsed ? 11 : 9} xs={12}>
+              <Row className="g-0 flex-nowrap">
+                {sidebarCollapsed ? (
+                  <Col className="d-none d-lg-block p-0" style={{ width: 60, flex: '0 0 60px' }}>
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                ) : (
+                  <Col lg={3} className="d-none d-lg-block p-0">
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                )}
+                <Col className="p-0 flex-grow-1">
                   <div className="main-content">
-                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} />
+                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} collapsed={sidebarCollapsed} />
                     <Container fluid className="p-4">
                       <Equipment />
                     </Container>
@@ -75,13 +87,19 @@ function App() {
           
           <Route path="/work-orders" element={
             <ProtectedRoute>
-              <Row className="g-0">
-                <Col lg={sidebarCollapsed ? 1 : 3} className="d-none d-lg-block">
-                  <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
-                </Col>
-                <Col lg={sidebarCollapsed ? 11 : 9} xs={12}>
+              <Row className="g-0 flex-nowrap">
+                {sidebarCollapsed ? (
+                  <Col className="d-none d-lg-block p-0" style={{ width: 60, flex: '0 0 60px' }}>
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                ) : (
+                  <Col lg={3} className="d-none d-lg-block p-0">
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                )}
+                <Col className="p-0 flex-grow-1">
                   <div className="main-content">
-                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} />
+                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} collapsed={sidebarCollapsed} />
                     <Container fluid className="p-4">
                       <WorkOrders />
                     </Container>
@@ -93,13 +111,19 @@ function App() {
           
           <Route path="/maintenance" element={
             <ProtectedRoute>
-              <Row className="g-0">
-                <Col lg={sidebarCollapsed ? 1 : 3} className="d-none d-lg-block">
-                  <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
-                </Col>
-                <Col lg={sidebarCollapsed ? 11 : 9} xs={12}>
+              <Row className="g-0 flex-nowrap">
+                {sidebarCollapsed ? (
+                  <Col className="d-none d-lg-block p-0" style={{ width: 60, flex: '0 0 60px' }}>
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                ) : (
+                  <Col lg={3} className="d-none d-lg-block p-0">
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                )}
+                <Col className="p-0 flex-grow-1">
                   <div className="main-content">
-                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} />
+                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} collapsed={sidebarCollapsed} />
                     <Container fluid className="p-4">
                       <Maintenance />
                     </Container>
@@ -111,13 +135,19 @@ function App() {
           
           <Route path="/reports" element={
             <ProtectedRoute>
-              <Row className="g-0">
-                <Col lg={sidebarCollapsed ? 1 : 3} className="d-none d-lg-block">
-                  <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
-                </Col>
-                <Col lg={sidebarCollapsed ? 11 : 9} xs={12}>
+              <Row className="g-0 flex-nowrap">
+                {sidebarCollapsed ? (
+                  <Col className="d-none d-lg-block p-0" style={{ width: 60, flex: '0 0 60px' }}>
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                ) : (
+                  <Col lg={3} className="d-none d-lg-block p-0">
+                    <Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleCollapse} />
+                  </Col>
+                )}
+                <Col className="p-0 flex-grow-1">
                   <div className="main-content">
-                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} />
+                    <TopNavbar toggleSidebar={toggleSidebar} onToggleCollapse={toggleCollapse} collapsed={sidebarCollapsed} />
                     <Container fluid className="p-4">
                       <Reports />
                     </Container>
@@ -129,8 +159,8 @@ function App() {
         </Routes>
         
         {/* Mobile Sidebar */}
-        <div className={`sidebar d-lg-none ${sidebarOpen ? 'show' : ''}`}>
-          <Sidebar mobile onClose={() => setSidebarOpen(false)} />
+        <div className="d-lg-none">
+          <Sidebar mobile open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         </div>
         
         {/* Mobile Overlay */}

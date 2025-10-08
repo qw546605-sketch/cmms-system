@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Navbar, Button, Badge, Modal, ListGroup } from 'react-bootstrap';
 
-export default function TopNavbar({ toggleSidebar, onToggleCollapse }) {
+export default function TopNavbar({ toggleSidebar, onToggleCollapse, collapsed = false }) {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showMessages, setShowMessages] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -46,14 +46,7 @@ export default function TopNavbar({ toggleSidebar, onToggleCollapse }) {
             <i className="bi bi-list"></i>
           </Button>
           
-          {/* دکمه جمع کردن سایدبار برای دسکتاپ */}
-          <Button 
-            variant="outline-secondary" 
-            className="d-none d-lg-block me-3"
-            onClick={onToggleCollapse}
-          >
-            <i className="bi bi-chevron-double-right"></i>
-          </Button>
+          {/* دکمه دسکتاپ حذف شد؛ از دکمه روی خود سایدبار استفاده می‌شود */}
           
           <div className="flex-grow-1">
             <h6 className="mb-0 text-muted">خوش آمدید</h6>
